@@ -56,7 +56,7 @@ fun HomeScreen(
         )
         RoleCard(
             title = "Section View",
-            subtitle = "SSR, BTS, VR, VB — student timetable",
+            subtitle = "PU1 G1/G2, PU2 G1/G2 — student timetable",
             onClick = onSectionView
         )
 

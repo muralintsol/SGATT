@@ -10,10 +10,10 @@ import com.sga.timetable.data.local.entity.TimeSlotEntity
 object PreseedData {
 
     val sections = listOf(
-        SectionEntity(code = "SSR", name = "SSR Section", streamFocus = "Physics"),
-        SectionEntity(code = "BTS", name = "BTS Section", streamFocus = "Maths"),
-        SectionEntity(code = "VR", name = "VR Section", streamFocus = "Chemistry"),
-        SectionEntity(code = "VB", name = "VB Section", streamFocus = "Biology")
+        SectionEntity(code = "PU1G1", name = "PU 1 G1", streamFocus = "PU Year 1"),
+        SectionEntity(code = "PU1G2", name = "PU 1 G2", streamFocus = "PU Year 1"),
+        SectionEntity(code = "PU2G1", name = "PU 2 G1", streamFocus = "PU Year 2"),
+        SectionEntity(code = "PU2G2", name = "PU 2 G2", streamFocus = "PU Year 2")
     )
 
     val subjects = listOf(
@@ -22,16 +22,20 @@ object PreseedData {
         SubjectEntity(name = "Biology", code = "BIO", colorArgb = 0xFF2E7D32L),
         SubjectEntity(name = "Maths", code = "MAT", colorArgb = 0xFFE65100L),
         SubjectEntity(name = "English", code = "ENG", colorArgb = 0xFF455A64L),
-        SubjectEntity(name = "Kannada", code = "KAN", colorArgb = 0xFFC62828L)
+        SubjectEntity(name = "Kannada", code = "KAN", colorArgb = 0xFFC62828L),
+        SubjectEntity(name = "Hindi", code = "HIN", colorArgb = 0xFFAD1457L),
+        SubjectEntity(name = "Computer Science", code = "CS", colorArgb = 0xFF4527A0L)
     )
 
     val teachers = listOf(
-        TeacherEntity(name = "Physics Faculty", code = "PHY-T"),
-        TeacherEntity(name = "Chemistry Faculty", code = "CHE-T"),
-        TeacherEntity(name = "Biology Faculty", code = "BIO-T"),
-        TeacherEntity(name = "Maths Faculty", code = "MAT-T"),
-        TeacherEntity(name = "English Faculty", code = "DB"),
-        TeacherEntity(name = "Kannada Faculty", code = "RAvi")
+        TeacherEntity(name = "Samba Shiva Rao", code = "SSR"),
+        TeacherEntity(name = "Varun", code = "VR"),
+        TeacherEntity(name = "Veerabhadriah", code = "VB"),
+        TeacherEntity(name = "Tippeswamy", code = "TIP"),
+        TeacherEntity(name = "Ravi", code = "Ravi"),
+        TeacherEntity(name = "Devendrappa", code = "DEV"),
+        TeacherEntity(name = "Soubhagya Lakshmi", code = "SL"),
+        TeacherEntity(name = "Chandra Shekar", code = "CS")
     )
 
     val classrooms = listOf(
@@ -62,12 +66,14 @@ object PreseedData {
 
     fun teacherSubjectLinks(teacherIds: List<Long>, subjectIds: List<Long>): List<TeacherSubjectCrossRef> {
         return listOf(
-            TeacherSubjectCrossRef(teacherIds[0], subjectIds[0]),
-            TeacherSubjectCrossRef(teacherIds[1], subjectIds[1]),
-            TeacherSubjectCrossRef(teacherIds[2], subjectIds[2]),
-            TeacherSubjectCrossRef(teacherIds[3], subjectIds[3]),
-            TeacherSubjectCrossRef(teacherIds[4], subjectIds[4]),
-            TeacherSubjectCrossRef(teacherIds[5], subjectIds[5])
+            TeacherSubjectCrossRef(teacherIds[0], subjectIds[0]), // Physics — Samba Shiva Rao
+            TeacherSubjectCrossRef(teacherIds[1], subjectIds[1]), // Chemistry — Varun
+            TeacherSubjectCrossRef(teacherIds[2], subjectIds[2]), // Biology — Veerabhadriah
+            TeacherSubjectCrossRef(teacherIds[3], subjectIds[3]), // Maths — Tippeswamy
+            TeacherSubjectCrossRef(teacherIds[4], subjectIds[4]), // English — Ravi
+            TeacherSubjectCrossRef(teacherIds[5], subjectIds[5]), // Kannada — Devendrappa
+            TeacherSubjectCrossRef(teacherIds[6], subjectIds[6]), // Hindi — Soubhagya Lakshmi
+            TeacherSubjectCrossRef(teacherIds[7], subjectIds[7])  // Computer Science — Chandra Shekar
         )
     }
 }

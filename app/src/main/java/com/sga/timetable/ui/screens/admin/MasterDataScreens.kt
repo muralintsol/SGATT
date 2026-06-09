@@ -83,7 +83,7 @@ fun SectionsScreen(onBack: () -> Unit, viewModel: SectionsViewModel = hiltViewMo
                 showDialog = false
             }
         ) {
-            OutlinedTextField(code, { code = it }, label = { Text("Code (SSR)") }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(code, { code = it }, label = { Text("Code (PU1G1)") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(name, { name = it }, label = { Text("Name") }, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(focus, { focus = it }, label = { Text("Stream focus") }, modifier = Modifier.fillMaxWidth())
         }

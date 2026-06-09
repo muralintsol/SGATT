@@ -62,13 +62,19 @@ abstract class AppDatabase : RoomDatabase() {
 }
 
 fun seedDatabaseSync(database: AppDatabase) = runBlocking {
-    val sectionDao = database.sectionDao()
-    if (sectionDao.getAll().isNotEmpty()) return@runBlocking
+    if (database.sectionDao().getAll().isEmpty()) {
+        seedMasterData(database)
+    }
+    if (database.timetableEntryDao().getAll().isEmpty()) {
+        seedMasterTimetable(database)
+    }
+}
 
+private suspend fun seedMasterData(database: AppDatabase) {
     val teacherDao = database.teacherDao()
     val subjectDao = database.subjectDao()
 
-    PreseedData.sections.forEach { sectionDao.insert(it) }
+    PreseedData.sections.forEach { database.sectionDao().insert(it) }
     PreseedData.subjects.forEach { subjectDao.insert(it) }
     PreseedData.classrooms.forEach { database.classroomDao().insert(it) }
     PreseedData.timeSlots.forEach { database.timeSlotDao().insert(it) }
@@ -77,5 +83,26 @@ fun seedDatabaseSync(database: AppDatabase) = runBlocking {
     val subjectIds = subjectDao.getAll().map { it.id }
     PreseedData.teacherSubjectLinks(teacherIds, subjectIds).forEach {
         teacherDao.insertSubjectCrossRef(it)
+    }
+}
+
+private suspend fun seedMasterTimetable(database: AppDatabase) {
+    val slots = database.timeSlotDao().getAll().sortedBy { it.sortOrder }
+    val regularSlotIds = slots.filter { it.isTeaching && !it.label.contains("Coaching") }.map { it.id }
+    val kcetSlotId = slots.first { it.label == "KCET Coaching" }.id
+    val neetSlotId = slots.first { it.label == "NEET Coaching" }.id
+
+    val context = MasterTimetableScheduler.Context(
+        sectionsByCode = database.sectionDao().getAll().associate { it.code to it.id },
+        subjectsByCode = database.subjectDao().getAll().associate { it.code to it.id },
+        teachersByCode = database.teacherDao().getAll().associate { it.code to it.id },
+        roomsByName = database.classroomDao().getAll().associate { it.name to it.id },
+        regularSlotIds = regularSlotIds,
+        kcetSlotId = kcetSlotId,
+        neetSlotId = neetSlotId
+    )
+
+    MasterTimetableScheduler.build(context).forEach {
+        database.timetableEntryDao().insert(it)
     }
 }

@@ -49,9 +49,9 @@ fun AdminScreen(
         ) {
             item {
                 Text("Master Data", style = MaterialTheme.typography.titleMedium)
-                AdminMenuItem("Sections", "SSR, BTS, VR, VB", onSections)
+                AdminMenuItem("Sections", "PU1 G1/G2, PU2 G1/G2", onSections)
                 AdminMenuItem("Subjects", "Physics, Chemistry, Biology...", onSubjects)
-                AdminMenuItem("Teachers", "Faculty & codes (DB, RAvi...)", onTeachers)
+                AdminMenuItem("Teachers", "SSR, TIP, VR, Ravi, DEV...", onTeachers)
                 AdminMenuItem("Rooms & Labs", "Classrooms and labs", onClassrooms)
                 AdminMenuItem("Time Slots", "8:30 AM – 5:30 PM schedule", onTimeSlots)
             }
